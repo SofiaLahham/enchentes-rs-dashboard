@@ -133,6 +133,8 @@ figura_mapa.update_layout(map=dict(style="carto-darkmatter", center=dict(lat=-29
                           uirevision="mapa3")
 aplicar_estilo(figura_mapa, 330)
 figura_mapa.update_layout(margin=dict(l=0, r=0, t=0, b=0), dragmode="pan")
+# O mapa ocupa toda a altura que sobra no cartao (a altura vem do CSS, nao de um numero fixo)
+figura_mapa.update_layout(height=None, autosize=True)
 
 # Barras das cidades: pessoas recebidas segundo as prefeituras
 ordenadas = com_numero.sort_values("pessoas")
@@ -172,23 +174,21 @@ layout = html.Div(className="pagina", children=[
 
     html.Div(className="grade", children=[
 
-        html.Div(className="coluna-indicadores", children=[
+        html.Div(className="coluna-indicadores coluna-litoral", children=[
             indicador("Saldo de veículos rumo ao litoral", "kpi-saldo", "kpi-saldo-detalhe", "destaque"),
             indicador("Maior fluxo de saída", "kpi-pico", "kpi-pico-detalhe"),
             html.Div(className="cartao indicador", children=[
                 html.Span("Pessoas no litoral norte no auge", className="indicador-titulo"),
                 html.Span("400 a 500 mil", className="indicador-valor"),
-                html.Span(["Estimativa da Amlinorte (Associação dos Municípios do Litoral Norte), ",
-                           html.A("Jornal do Comércio", href=LINK_JC, target="_blank"), ", 16/06/2024"],
+                html.Span(["estimativa da Amlinorte · ",
+                           html.A("Jornal do Comércio", href=LINK_JC, target="_blank")],
                           className="indicador-detalhe"),
             ]),
             html.Div(className="cartao aviso", children=[
                 html.Span("ⓘ Sobre estes números", className="aviso-titulo"),
-                html.P("Os pedágios registram veículos, não pessoas. O padrão habitual é a média do mesmo dia da "
-                       "semana entre 4 de março e 25 de abril de 2024, antes das chuvas."),
-                html.P("Os números por cidade foram informados pelas prefeituras às reportagens e medem coisas "
-                       "diferentes (pico de visitantes, atendimentos, novos moradores). Servem para comparar a "
-                       "ordem de grandeza, não para somar."),
+                html.P("Pedágios contam veículos, não pessoas. \"Habitual\" é a média de 4/3 a 25/4/2024, antes "
+                       "das chuvas."),
+                html.P("Os números por cidade vêm das prefeituras e servem para comparar, não para somar."),
             ]),
         ]),
 
@@ -216,8 +216,9 @@ layout = html.Div(className="pagina", children=[
             html.H3("Pessoas recebidas pelas cidades do litoral"),
             html.P("Números informados pelas prefeituras. Passe o mouse sobre a cidade para ver a fonte.",
                    className="subtitulo"),
-            html.Div(className="mapa-e-legenda", children=[
-                dcc.Graph(figure=figura_mapa, config={"displayModeBar": False, "scrollZoom": False}),
+            html.Div(className="mapa-e-legenda mapa-cheio", children=[
+                dcc.Graph(figure=figura_mapa, className="grafico-mapa-cheio",
+                          config={"displayModeBar": False, "scrollZoom": False, "responsive": True}),
                 html.Div(className="legenda", children=[
                     html.Div(className="legenda-item", children=[
                         html.Span(className="legenda-cor cor-seco"), html.Span("sem número publicado")]),
@@ -322,15 +323,15 @@ def atualizar_tela3(praca):
     saldo_janela = int(saldo_dia.loc["2024-05-05":"2024-05-08"].sum())
     conclusao = (f"Entre 5 e 8 de maio, logo depois do pico do Guaíba, {formatar_numero(saldo_janela)} veículos a "
                  f"mais seguiram para o litoral do que voltaram, em relação ao habitual. No dia "
-                 f"{formatar_data(dia_pico)}, as saídas ficaram {saida_janela.max():.0f}% acima de um dia normal. "
+                 f"{formatar_data(dia_pico)}, as saídas ficaram {saida_janela.max():.0f}% acima de um dia normal, "
+                 f"e nesses dias os retornos ficaram até {abs(retorno_janela.min()):.0f}% abaixo do habitual. "
                  "O mesmo movimento aparece nos três pedágios, o que indica uma saída real de pessoas de Porto "
                  "Alegre rumo ao litoral.")
 
     return (
         formatar_numero(saldo_maio),
-        "veículos a mais seguiram para o litoral do que retornaram, de 1 a 20 de maio, em relação ao habitual",
+        "veículos a mais foram do que voltaram (1 a 20 de maio)",
         formatar_data(dia_pico),
-        (f"Saídas {saida_janela.max():.0f}% acima do habitual; entre 5 e 8 de maio, os retornos ficaram até "
-         f"{abs(retorno_janela.min()):.0f}% abaixo"),
+        f"saídas {saida_janela.max():.0f}% acima do habitual",
         figura, subtitulo, conclusao,
     )

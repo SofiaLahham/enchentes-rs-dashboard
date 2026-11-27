@@ -77,8 +77,11 @@ h1 { margin: 0 0 6px; font-size: clamp(26px, 2.6vw, 56px); font-weight: 700; let
 .cartao-mapa { padding-bottom: 6px; display: flex; flex-direction: column; }
 /* O espaco que sobra embaixo do mapa fica dividido igual acima e abaixo da legenda */
 .mapa-e-legenda { flex: 1; display: flex; flex-direction: column; }
-.mapa-e-legenda .legenda { flex: 1; margin-top: 0; }
+.mapa-e-legenda .legenda { flex: 1; margin-top: 0; padding: 14px 0 8px; }
 .cartao-mapa .js-plotly-plot { border-radius: 10px; overflow: hidden; }
+/* Tela 3: o mapa cresce ate o fim do cartao e a legenda fica logo abaixo dele */
+.mapa-cheio .grafico-mapa-cheio { flex: 1; min-height: 330px; }
+.mapa-cheio .legenda { flex: 0 0 auto; }
 
 /* Legenda do mapa */
 .legenda { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center; margin-top: 8px;
@@ -103,6 +106,8 @@ h1 { margin: 0 0 6px; font-size: clamp(26px, 2.6vw, 56px); font-weight: 700; let
 .aviso p { margin: 4px 0 0; color: var(--texto); font-size: 10.5px; line-height: 1.45; }
 .aviso .aviso-fonte { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--borda); font-style: italic; }
 .aviso-fonte a { color: #B48AF0; }
+/* Aviso dentro de um cartao (Tela 2, embaixo do grafico) */
+.aviso-dentro { background: var(--preto); border-radius: 8px; margin-top: 10px; }
 
 /* Grafico com rolagem */
 .rolagem { max-height: 300px; overflow-y: auto; }
@@ -167,6 +172,15 @@ h1 { margin: 0 0 6px; font-size: clamp(26px, 2.6vw, 56px); font-weight: 700; let
 @media (max-width: 1000px) { .conclusao { grid-template-columns: 1fr; } }
 
 .indicador-detalhe a { color: #B48AF0; }
+
+/* Tela 3: titulo em cima e o numero com a frase embaixo, ocupando o cartao inteiro */
+.coluna-litoral > .indicador { justify-content: flex-start; padding: 14px 16px; }
+.coluna-litoral .indicador-titulo { line-height: 1.4; }
+.coluna-litoral .indicador-valor { margin-top: auto; font-size: 26px; line-height: 1.1; white-space: nowrap; }
+.coluna-litoral .indicador.destaque .indicador-valor { font-size: 34px; }
+.coluna-litoral .indicador-detalhe { font-size: 12px; line-height: 1.4; margin-top: 4px; }
+.coluna-litoral > .aviso { flex: 0 0 auto; }
+.coluna-litoral .aviso p { font-size: 11px; }
 
 /* Fontes */
 .fonte { color: var(--texto); font-size: 11px; margin-top: 14px; line-height: 1.6; }

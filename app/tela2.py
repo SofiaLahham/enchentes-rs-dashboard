@@ -178,6 +178,18 @@ layout = html.Div(className="pagina", children=[
             html.P("Cada linha é um tipo de serviço. O nível em que a linha começa a subir é o nível de atenção.",
                    className="subtitulo"),
             dcc.Graph(id="grafico-curva2", config={"displayModeBar": False}),
+            # O aviso fica embaixo do grafico, no espaco que sobrava no cartao
+            html.Div(className="aviso aviso-dentro", children=[
+                html.Span("ⓘ Sobre estes números", className="aviso-titulo"),
+                html.P("Um serviço aparece como \"em bairro alagado\" quando o bairro onde ele fica tem prédios "
+                       "alagados na simulação do INCT. Isso não garante que aquele prédio específico alagou."),
+                html.P("O tipo de cada serviço foi identificado pelo nome no CNES (por exemplo, \"nefrologia\", "
+                       "\"diálise\", \"oncologia\"). Serviços sem coordenada no CNES ficaram de fora, e 9 serviços "
+                       "com coordenada errada foram colocados no centro do bairro informado no próprio CNES."),
+                html.P("A localização da central de remédios é aproximada: segundo a coordenação do INCT SiMAI, "
+                       "ela fica no bairro Praia de Belas. A relação entre a chuva e a subida do Guaíba não foi "
+                       "incluída, porque depende de um modelo hidrológico que não está disponível em base pública."),
+            ]),
         ]),
 
         # Busca por outro atendimento
@@ -202,18 +214,6 @@ layout = html.Div(className="pagina", children=[
                 "Precisa de transporte ou ajuda? SAMU ", html.B("192"), " · Defesa Civil ", html.B("199"),
                 " · Disque Saúde ", html.B("136"),
             ]),
-        ]),
-
-        html.Div(className="cartao aviso cartao-largo", children=[
-            html.Span("ⓘ Sobre estes números", className="aviso-titulo"),
-            html.P("Um serviço aparece como \"em bairro alagado\" quando o bairro onde ele fica tem prédios "
-                   "alagados na simulação do INCT. Isso não garante que aquele prédio específico alagou."),
-            html.P("O tipo de cada serviço foi identificado pelo nome no CNES (por exemplo, \"nefrologia\", "
-                   "\"diálise\", \"oncologia\"). Serviços sem coordenada no CNES ficaram de fora, e 9 serviços "
-                   "com coordenada errada foram colocados no centro do bairro informado no próprio CNES."),
-            html.P("A localização da central de remédios é aproximada: segundo a coordenação do INCT SiMAI, "
-                   "ela fica no bairro Praia de Belas. A relação entre a chuva e a subida do Guaíba não foi "
-                   "incluída, porque depende de um modelo hidrológico que não está disponível em base pública."),
         ]),
     ]),
 
