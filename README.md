@@ -17,7 +17,10 @@ o que dificulta o acesso da Defesa Civil, da imprensa e dos moradores.
   e quantas cada cidade recebe?
 
 ## Dashboard online
-O link do dashboard publicado fica aqui assim que a publicação for concluída.
+Acesse sem instalar nada: **https://enchentes-rs-dashboard.onrender.com**
+
+O site fica em um plano gratuito, que "dorme" quando não é usado. Na primeira vez que é aberto, ele pode levar
+cerca de 1 minuto para carregar.
 
 ---
 
